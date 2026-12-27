@@ -26,8 +26,7 @@ function check_dependencies() {
 }
 
 function split_text_file() {
-    awk 'BEGIN {RS = "\n
-    "; FS = "\n"; filename = substr(FILENAME, 1, length(FILENAME) - 4); i = 1; outfile = sprintf(filename "_%04d.txt", i);} {segment = $0; outfile = sprintf(filename "_%04d.txt", ++i); print segment > outfile;}' "$1"
+    awk 'BEGIN {RS = "\n\n"; FS = "\n"; filename = substr(FILENAME, 1, length(FILENAME) - 4); i = 1; outfile = sprintf(filename "_%04d.txt", i);} {segment = $0; outfile = sprintf(filename "_%04d.txt", ++i); print segment > outfile;}' "$1"
 
     log "Text splitting completed."
 }

@@ -141,9 +141,8 @@ for file in _[0-9][0-9][0-9][0-9].txt; do
     ffmpeg -f lavfi -i color=c=$BACKGROUND_COLOR:s=1920x1080:d=$DURATION \
     -i $audio_file \
     -vf "drawtext=textfile=$file:fontsize=$default_font_size:fontcolor=white:x=(w-text_w)/2:y=(h-text_h)/2:line_spacing=$line_spacing_value" \
-    -c:v libx264 -c:a aac -strict experimental final_video_$file.mp4
+    -c:v libx264 -c:a aac -strict experimental merged_$file.mp4
 
-    rm temp_video_$file.mp4
     rm $file
     rm $audio_file
 done
@@ -159,11 +158,5 @@ ffmpeg -f concat -safe 0 -i videos_to_concat.txt -c copy final_video.mp4
 # Cleanup temp, merged, and list files
 rm merged_*.mp4
 rm videos_to_concat.txt
-
-echo "Processing completed. final_video.mp4 is ready."
-rm merged_*.mp4
-rm videos_to_concat.txt
-
-echo "Processing completed. final_video.mp4 is ready."
 
 echo "Processing completed. final_video.mp4 is ready."
